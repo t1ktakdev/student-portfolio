@@ -8,8 +8,8 @@ The site is static by design: no build process, external font service, analytics
 
 - Responsive editorial interface with desktop and mobile navigation
 - Light/dark theme, persisted locally where storage is available
-- Search by project name, description, or technology
-- Filter by project category, including a useful empty state
+- Search by name, description, technology or selected Russian keywords. Try `wayland rust` or `датчики теплица`. All words must match, in any order.
+- Combine a category with a search; use **Clear filters** to return to all projects
 - Semantic landmarks, skip link, accessible labels, keyboard controls
 - Respects `prefers-reduced-motion`
 - Safe outbound repository links
@@ -29,6 +29,7 @@ Then visit http://localhost:8000/.
 There are no dependencies. To check JavaScript syntax:
 
 ```sh
+node --check projects.js
 node --check script.js
 ```
 
@@ -44,9 +45,10 @@ Browser interactions were additionally tested in a local Chrome + Selenium sessi
 
 - `index.html` — accessible markup, navigation, portfolio sections.
 - `style.css` — responsive layout, themes, focus states.
-- `script.js` — project dataset, safe DOM rendering, search/filter and menu interactions.
+- `projects.js` — project dataset, category aliases and filtering.
+- `script.js` — DOM rendering and theme, filter and menu interactions.
 - `favicon.svg` — small first-party favicon.
-- `tests/` — dependency-free static smoke checks.
+- `tests/` — dependency-free structural and catalog tests. When adding a repository, update the expected list in `tests/site.test.mjs`.
 
 ## Privacy
 

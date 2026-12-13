@@ -1,56 +1,5 @@
 "use strict";
 
-const PROJECTS = [
-  {
-    name: "ForgeBridge",
-    category: "developer-tools",
-    label: "Developer tools",
-    description: "A local, permissioned MCP agent for development workflows: files, Git, terminals and approvals.",
-    stack: ["TypeScript", "Local-first", "MCP"],
-    url: "https://github.com/t1ktakdev/ForgeBridge"
-  },
-  {
-    name: "ReproDeck",
-    category: "developer-tools",
-    label: "Developer tools",
-    description: "An evidence-first workbench for reproducing failures and debugging AI-assisted code changes.",
-    stack: ["Rust", "Debugging", "Developer experience"],
-    url: "https://github.com/t1ktakdev/ReproDeck"
-  },
-  {
-    name: "ReproShot",
-    category: "developer-tools",
-    label: "Developer tools",
-    description: "Turn a failing command into a reproducible bug report with the evidence required to investigate it.",
-    stack: ["TypeScript", "CLI", "Debugging"],
-    url: "https://github.com/t1ktakdev/ReproShot"
-  },
-  {
-    name: "RouteWitness",
-    category: "networking",
-    label: "Networking",
-    description: "A local-first recorder that captures context before, during and after network connectivity failures.",
-    stack: ["Python", "Networking", "Local-first"],
-    url: "https://github.com/t1ktakdev/RouteWitness"
-  },
-  {
-    name: "niri-pip",
-    category: "desktop",
-    label: "Desktop & Wayland",
-    description: "Picture-in-Picture and sticky-window control for the Niri Wayland compositor.",
-    stack: ["Rust", "Linux", "Wayland"],
-    url: "https://github.com/t1ktakdev/niri-pip"
-  },
-  {
-    name: "niri-zones",
-    category: "desktop",
-    label: "Desktop & Wayland",
-    description: "A Wayland-native overlay for assigning windows to preset zones in Niri.",
-    stack: ["Rust", "Linux", "Window management"],
-    url: "https://github.com/t1ktakdev/niri-zones"
-  }
-];
-
 const html = document.documentElement;
 const themeToggle = document.getElementById("themeToggle");
 const themeIcon = document.getElementById("themeIcon");
@@ -138,16 +87,20 @@ function makeProjectCard(project) {
 }
 
 function renderProjects() {
-  const query = search.value.trim().toLowerCase();
-  const category = categorySelect.value;
-  const shown = PROJECTS.filter(function(project) {
-    return (category === "all" || project.category === category) &&
-      [project.name, project.description, ...project.stack].join(" ").toLowerCase().includes(query);
-  });
+  const shown = filterProjects(search.value, categorySelect.value);
+  document.getElementById("resetProjects").hidden =
+    !search.value && categorySelect.value === "all";
   projectGrid.replaceChildren(...shown.map(makeProjectCard));
   resultCount.textContent = "Showing " + shown.length + " of " + PROJECTS.length + " projects";
   emptyState.hidden = shown.length > 0;
 }
+
+document.getElementById("resetProjects").addEventListener("click", () => {
+  search.value = "";
+  categorySelect.value = "all";
+  renderProjects();
+  search.focus();
+});
 
 search.addEventListener("input", renderProjects);
 categorySelect.addEventListener("change", renderProjects);
