@@ -76,13 +76,15 @@ h2{font-size:clamp(39px,4.5vw,64px);font-weight:650;letter-spacing:-.07em;line-h
 .filter-controls label{font-size:13px;color:var(--muted)}
 .filter-controls select{height:48px;min-width:175px;border:1px solid var(--border);border-radius:10px;padding:0 12px;background:var(--surface);color:var(--text)}
 .result-count{font-size:13px;min-height:22px;color:var(--muted);margin:18px 0}
+.results-line{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+#resetProjects{min-height:44px;padding:0 6px;color:var(--text);text-decoration:underline;border:none;background:transparent;cursor:pointer}
 .project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .project-card{display:flex;flex-direction:column;min-height:255px;padding:26px;border:1px solid var(--border);border-radius:12px;background:var(--surface);transition:transform .2s,border-color .2s,background .2s}
 .project-card:hover{transform:translateY(-3px);border-color:var(--subtle);background:var(--surface-2)}
 .project-top{display:flex;justify-content:space-between;gap:18px;align-items:center;margin-bottom:24px}
 .project-kind{font-size:11px;letter-spacing:.1em;font-weight:750;color:var(--accent);text-transform:uppercase}
 .project-link{width:32px;height:32px;display:grid;place-items:center;border:1px solid var(--border);border-radius:8px;font-size:19px}
-.project-card h3{font-size:26px;letter-spacing:-.045em;margin-bottom:9px}
+.project-card h3{overflow-wrap:anywhere;font-size:26px;letter-spacing:-.045em;margin-bottom:9px}
 .project-card p{font-size:14px;line-height:1.75;color:var(--muted);margin-bottom:25px;max-width:465px}
 .project-stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
 .stack-pill{font-size:11px;font-weight:650;color:var(--muted);border:1px solid var(--border);border-radius:20px;padding:5px 10px}

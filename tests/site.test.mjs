@@ -1,4 +1,5 @@
 import test from "node:test";
+import {runInNewContext} from "node:vm";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {fileURLToPath} from "node:url";
@@ -17,11 +18,24 @@ test("responsive and accessible styling",()=>{
  assert.match(css, /:focus-visible/);
  assert.match(css, /@media\(max-width:720px\)/);
 });
-test("repository data includes verified public URLs",()=>{
- const js=read("script.js");
- const links=[...js.matchAll(/url: "(https:\/\/github\.com\/t1ktakdev\/[^"]+)"/g)].map(m=>m[1]);
- assert.equal(links.length,6);
- assert.equal(new Set(links).size,6);
+const {projects, filter} = runInNewContext(
+  read("projects.js") + "\n({projects: PROJECTS, filter: filterProjects})"
+);
+test("all 15 project records have unique canonical repository links and usable categories",()=>{
+  const expected = new Set(["ForgeBridge", "ReproDeck", "ReproShot", "RouteWitness", "SpecWatt", "dordoi-cinema", "iot-smart-greenhouse-cs224-2026", "niri-pip", "niri-workbench", "niri-zones", "smart-campus-ai-cs224-2026", "smart-security-desk", "smart-support-hub", "specwatt-experience", "student-portfolio"]);
+  for(const project of projects) {
+    assert.ok(expected.delete(project.name), project.name);
+    assert.equal(project.url, "https://github.com/t1ktakdev/" + project.name);
+    assert.ok(read("index.html").includes('value="' + project.category + '"'));
+  }
+  assert.equal(expected.size, 0);
+});
+test("combine words in any order, handle Russian aliases and honor category",()=>{
+  assert.equal(filter("  wayland   RUST ", "desktop").length,3);
+  assert.equal(filter("ДАТЧИКИ теплица", "all")[0].name,"iot-smart-greenhouse-cs224-2026");
+  assert.equal(filter("кино", "desktop").length,0);
+  assert.equal(filter("  ", "all").length,15);
+  assert.equal(filter("ReproShot", "all").length,1);
 });
 test("privacy-sensitive files are excluded",()=>{
  const ignore=read(".gitignore");
